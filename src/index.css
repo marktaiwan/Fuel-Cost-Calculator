@@ -10,3 +10,8 @@
 :root.dark {
   color-scheme: dark;
 }
+
+/* Applied briefly by the theme toggle so colors change all at once */
+.theme-switching * {
+  transition: none !important;
+}

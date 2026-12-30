@@ -24,7 +24,11 @@ function ThemeToggle() {
     const query = window.matchMedia('(prefers-color-scheme: dark)');
     const apply = () => {
       const isDark = theme === 'dark' || (theme === 'auto' && query.matches);
-      document.documentElement.classList.toggle('dark', isDark);
+      const root = document.documentElement;
+      root.classList.add('theme-switching');
+      root.classList.toggle('dark', isDark);
+      void document.body.offsetHeight; // apply the new colors before restoring transitions
+      root.classList.remove('theme-switching');
     };
     apply();
 
