@@ -37,19 +37,19 @@ function ThemeToggle() {
   }, [theme]);
 
   return (
-    <div role="group" aria-label="Color theme" className="flex gap-1 bg-purple-900/40 p-1 rounded-xl">
+    <div role="group" aria-label="Color theme" className="flex gap-1 bg-purple-100 dark:bg-slate-800 p-0.5 rounded-xl">
       {options.map(({value, label, Icon}) => (
         <button
           key={value}
           type="button"
           onClick={() => setTheme(value)}
           aria-pressed={theme === value}
-          className={`flex items-center gap-1 px-2 py-1 rounded-lg text-sm font-medium transition-colors cursor-pointer ${theme === value
-              ? 'bg-white text-purple-800'
-              : 'text-purple-100 hover:bg-purple-600'
+          className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${theme === value
+              ? 'bg-white dark:bg-purple-800 text-purple-800 dark:text-white shadow-sm'
+              : 'text-purple-700 dark:text-purple-300 hover:bg-purple-200 dark:hover:bg-slate-700'
             }`}
         >
-          <Icon className="w-4 h-4" /> {label}
+          <Icon className="w-3.5 h-3.5" /> {label}
         </button>
       ))}
     </div>

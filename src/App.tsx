@@ -134,6 +134,11 @@ function App() {
   return (
     <div className="min-h-screen p-4 md:p-8">
       <div className="max-w-4xl mx-auto space-y-4">
+        {/* Sits in the top page margin */}
+        <div className="flex justify-end -mt-3 md:-mt-6 mb-1 md:mb-2">
+          <ThemeToggle />
+        </div>
+
         <header className="bg-purple-700 dark:bg-purple-900 text-white p-4 sm:p-6 rounded-2xl shadow-md flex items-center space-x-4 space-y-1 flex-wrap">
           <div className="flex items-center space-x-4">
             <div className="bg-purple-600 dark:bg-purple-800 p-2 sm:p-4 rounded-full">
@@ -143,8 +148,7 @@ function App() {
               <h1 className="text-2xl font-bold">Fuel Cost Calculator</h1>
             </div>
           </div>
-          <div className="flex grow flex-wrap items-center justify-end gap-3 px-2">
-            <ThemeToggle />
+          <div className="flex grow justify-end px-2">
             <label className="flex items-center gap-2 text-sm text-slate-200 cursor-pointer hover:text-white transition-colors">
               <input
                 type="checkbox"
