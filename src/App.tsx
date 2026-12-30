@@ -1,6 +1,7 @@
 import {useState, useEffect } from 'react'
 import {Calculator, Plus, Trash2, Fuel, Map, Gauge} from 'lucide-react'
 import './App.css'
+import ThemeToggle from './ThemeToggle'
 
 type Result = {
   id: number;
@@ -133,16 +134,17 @@ function App() {
   return (
     <div className="min-h-screen p-4 md:p-8">
       <div className="max-w-4xl mx-auto space-y-4">
-        <header className="bg-purple-700 text-white p-4 sm:p-6 rounded-2xl shadow-md flex items-center space-x-4 space-y-1 flex-wrap">
+        <header className="bg-purple-700 dark:bg-purple-900 text-white p-4 sm:p-6 rounded-2xl shadow-md flex items-center space-x-4 space-y-1 flex-wrap">
           <div className="flex items-center space-x-4">
-            <div className="bg-purple-600 p-2 sm:p-4 rounded-full">
+            <div className="bg-purple-600 dark:bg-purple-800 p-2 sm:p-4 rounded-full">
               <Calculator size={32} />
             </div>
             <div className="shrink-0">
               <h1 className="text-2xl font-bold">Fuel Cost Calculator</h1>
             </div>
           </div>
-          <div className="flex grow justify-end px-2">
+          <div className="flex grow flex-wrap items-center justify-end gap-3 px-2">
+            <ThemeToggle />
             <label className="flex items-center gap-2 text-sm text-slate-200 cursor-pointer hover:text-white transition-colors">
               <input
                 type="checkbox"
@@ -156,15 +158,15 @@ function App() {
         </header>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4 order-2 sm:order-1">
-            <h2 className="text-lg font-semibold border-b border-slate-200 pb-2 flex items-center gap-2 text-purple-900">
+          <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 space-y-4 order-2 sm:order-1">
+            <h2 className="text-lg font-semibold border-b border-slate-200 dark:border-slate-700 pb-2 flex items-center gap-2 text-purple-900 dark:text-purple-200">
               <Map className="w-5 h-5" /> Primary Parameters
             </h2>
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between items-end mb-1">
-                  <label className="block text-sm font-medium text-slate-600">Trip Distance (km)</label>
-                  <label className="flex items-center gap-1 text-sm text-slate-600 cursor-pointer">
+                  <label className="block text-sm font-medium text-slate-600 dark:text-slate-300">Trip Distance (km)</label>
+                  <label className="flex items-center gap-1 text-sm text-slate-600 dark:text-slate-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={isRoundtrip}
@@ -182,9 +184,9 @@ function App() {
                     value={distance}
                     onChange={(e) => setDistance(e.target.value)}
                     {...inputProps}
-                    className="w-full pl-4 pr-12 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none"
+                    className="w-full pl-4 pr-12 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none"
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-medium">
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 font-medium">
                     km
                   </span>
                 </div>
@@ -199,7 +201,7 @@ function App() {
                         const current = parseFloat(distance) || 0;
                         setDistance(Math.max(0, current + val).toString());
                       }}
-                      className="flex-1 bg-purple-100 hover:bg-purple-200 active:bg-purple-300 text-purple-700 font-semibold py-3 md:py-1 rounded-xl transition-colors touch-manipulation text-sm cursor-pointer"
+                      className="flex-1 bg-purple-100 dark:bg-purple-900/50 hover:bg-purple-200 dark:hover:bg-purple-800/60 active:bg-purple-300 dark:active:bg-purple-700/70 text-purple-700 dark:text-purple-300 font-semibold py-3 md:py-1 rounded-xl transition-colors touch-manipulation text-sm cursor-pointer"
                     >
                       {val > 0 ? `+${val}` : val}
                     </button>
@@ -207,7 +209,7 @@ function App() {
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1 flex items-center gap-1">
+                <label className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1">
                   <Gauge className="w-4 h-4" /> Efficiency
                 </label>
                 <div className="flex gap-2">
@@ -218,12 +220,12 @@ function App() {
                     value={efficiency}
                     onChange={(e) => setEfficiency(e.target.value)}
                     {...inputProps}
-                    className="flex-1 min-w-1/2 px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none"
+                    className="flex-1 min-w-1/2 px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none"
                   />
                   <select
                     value={efficiencyUnit}
                     onChange={handleUnitChange}
-                    className="flex-none bg-slate-50 border border-slate-300 rounded-xl px-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none cursor-pointer"
+                    className="flex-none bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-2 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all outline-none cursor-pointer"
                   >
                     <option value="l/100km">L / 100km</option>
                     <option value="km/l">km / L</option>
@@ -242,7 +244,7 @@ function App() {
                       // Applying toFixed(1) to avoid floating point math anomalies
                       setEfficiency(Math.max(0, parseFloat((current + val).toFixed(1))).toString());
                     }}
-                    className="flex-1 bg-purple-100 hover:bg-purple-200 active:bg-purple-300 text-purple-700 font-semibold py-3 md:py-1 rounded-xl transition-colors touch-manipulation text-sm cursor-pointer"
+                    className="flex-1 bg-purple-100 dark:bg-purple-900/50 hover:bg-purple-200 dark:hover:bg-purple-800/60 active:bg-purple-300 dark:active:bg-purple-700/70 text-purple-700 dark:text-purple-300 font-semibold py-3 md:py-1 rounded-xl transition-colors touch-manipulation text-sm cursor-pointer"
                   >
                     {val > 0 ? `+${val}` : val}
                   </button>
@@ -251,45 +253,45 @@ function App() {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4 order-1 sm:order-2">
-            <div className="flex justify-between items-center border-b border-slate-200 pb-2">
-              <h2 className="text-lg font-semibold flex items-center gap-2 text-purple-900">
+          <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 space-y-4 order-1 sm:order-2">
+            <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-2">
+              <h2 className="text-lg font-semibold flex items-center gap-2 text-purple-900 dark:text-purple-200">
                 <Fuel className="w-5 h-5" /> Fuel Grades
               </h2>
               <button
                 onClick={addFuelGrade}
-                className="text-sm flex items-center gap-1 text-purple-700 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-lg transition-colors font-medium cursor-pointer"
+                className="text-sm flex items-center gap-1 text-purple-700 dark:text-purple-300 hover:text-purple-900 dark:hover:text-purple-100 bg-purple-50 dark:bg-purple-950/40 hover:bg-purple-100 dark:hover:bg-purple-900/60 px-3 py-1.5 rounded-lg transition-colors font-medium cursor-pointer"
               >
                 <Plus className="w-4 h-4" /> Add Grade
               </button>
             </div>
             <div className="space-y-3 max-h-120 overflow-y-auto">
               {fuelGrades.map(grade => (
-                <div key={grade.id} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex gap-2">
+                <div key={grade.id} className="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 flex gap-2">
                   <div className="flex-1 space-y-2">
                     <input
                       type="text" value={grade.name}
                       onChange={(e) => updateFuelGrade(grade.id, 'name', e.target.value)}
                       {...inputProps}
-                      className="w-full text-sm p-1 border-b border-slate-200 bg-transparent outline-none focus:border-purple-500"
+                      className="w-full text-sm p-1 border-b border-slate-200 dark:border-slate-700 bg-transparent outline-none focus:border-purple-500"
                     />
                     <div className="flex items-center text-sm">
-                      <span className="mr-1 text-slate-500">NT$</span>
+                      <span className="mr-1 text-slate-500 dark:text-slate-400">NT$</span>
                       <input
                         type="number" step="0.1" value={grade.price}
                         onChange={(e) => updateFuelGrade(grade.id, 'price', e.target.value)}
                         {...inputProps}
-                        className="w-20 p-1 border-b border-slate-200 bg-transparent outline-none focus:border-purple-500"
+                        className="w-20 p-1 border-b border-slate-200 dark:border-slate-700 bg-transparent outline-none focus:border-purple-500"
                       />
-                      <span className="ml-1 text-slate-500">/ L</span>
+                      <span className="ml-1 text-slate-500 dark:text-slate-400">/ L</span>
                     </div>
                   </div>
                   <button
                     onClick={() => removeFuelGrade(grade.id)}
                     disabled={fuelGrades.length === 1}
                     className={`p-2 rounded-lg transition-colors cursor-pointer ${fuelGrades.length === 1
-                        ? 'text-slate-300 cursor-not-allowed'
-                        : 'text-red-400 hover:text-red-600 hover:bg-red-50'
+                        ? 'text-slate-300 dark:text-slate-600 cursor-not-allowed'
+                        : 'text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50'
                       }`}
                     title="Remove fuel grade"
                   >
@@ -301,29 +303,29 @@ function App() {
           </div>
         </div>
 
-        <div className="bg-purple-50 p-3 md:p-6 rounded-2xl border border-purple-100">
-          <h2 className="text-xl font-bold text-purple-900 mb-4">Calculated Projections</h2>
+        <div className="bg-purple-50 dark:bg-purple-950/40 p-3 md:p-6 rounded-2xl border border-purple-100 dark:border-purple-900">
+          <h2 className="text-xl font-bold text-purple-900 dark:text-purple-200 mb-4">Calculated Projections</h2>
           {(parseFloat(distance) <= 0 || parseFloat(efficiency) <= 0 || isNaN(parseFloat(distance)) || isNaN(parseFloat(efficiency)))
             ? (
-              <div className="text-center p-4 bg-white/60 rounded-xl mt-4 text-purple-800 text-sm">
+              <div className="text-center p-4 bg-white/60 dark:bg-slate-800/60 rounded-xl mt-4 text-purple-800 dark:text-purple-200 text-sm">
                 * Awaiting valid inputs for distance and efficiency.
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4">
                 {results.map(res => (
-                  <div key={`result-${res.id}`} className="bg-white p-5 rounded-xl shadow-sm border border-purple-100 relative overflow-hidden group hover:border-purple-300 transition-colors">
+                  <div key={`result-${res.id}`} className="bg-white dark:bg-slate-800 p-5 rounded-xl shadow-sm border border-purple-100 dark:border-purple-900 relative overflow-hidden group hover:border-purple-300 dark:hover:border-purple-600 transition-colors">
                     <div className="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
-                    <h3 className="font-semibold text-slate-800 truncate pr-4">{res.name || 'Unnamed Grade'}</h3>
-                    <div className="text-sm text-slate-500 mt-1 mb-4">@ NT$ {Number(res.price).toFixed(2)} / L</div>
+                    <h3 className="font-semibold text-slate-800 dark:text-slate-100 truncate pr-4">{res.name || 'Unnamed Grade'}</h3>
+                    <div className="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-4">@ NT$ {Number(res.price).toFixed(2)} / L</div>
 
                     <div className="space-y-1">
                       <div className="flex justify-between text-sm">
-                        <span className="text-slate-500">Fuel Required:</span>
-                        <span className="font-medium text-slate-700">{res.liters > 0 ? res.liters.toFixed(2) : '0.00'} L</span>
+                        <span className="text-slate-500 dark:text-slate-400">Fuel Required:</span>
+                        <span className="font-medium text-slate-700 dark:text-slate-200">{res.liters > 0 ? res.liters.toFixed(2) : '0.00'} L</span>
                       </div>
-                      <div className="flex justify-between items-end pt-2 border-t border-slate-100 mt-2">
-                        <span className="text-slate-600 font-medium">Estimated Cost:</span>
-                        <span className="text-2xl font-bold text-purple-700">
+                      <div className="flex justify-between items-end pt-2 border-t border-slate-100 dark:border-slate-700 mt-2">
+                        <span className="text-slate-600 dark:text-slate-300 font-medium">Estimated Cost:</span>
+                        <span className="text-2xl font-bold text-purple-700 dark:text-purple-300">
                           NT$ {Math.ceil(res.totalCost).toLocaleString()}
                         </span>
                       </div>

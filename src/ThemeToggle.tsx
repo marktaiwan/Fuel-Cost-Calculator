@@ -1,0 +1,59 @@
+import {useState, useEffect} from 'react'
+import {Monitor, Sun, Moon} from 'lucide-react'
+
+type Theme = 'auto' | 'light' | 'dark';
+
+// Keep the key in sync with the inline script in index.html
+const STORAGE_KEY = 'fuelCalculatorTheme';
+
+const options = [
+  {value: 'auto', label: 'Auto', Icon: Monitor},
+  {value: 'light', label: 'Light', Icon: Sun},
+  {value: 'dark', label: 'Dark', Icon: Moon},
+] as const;
+
+function loadTheme(): Theme {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  return saved === 'light' || saved === 'dark' ? saved : 'auto';
+}
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(loadTheme);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      const isDark = theme === 'dark' || (theme === 'auto' && query.matches);
+      document.documentElement.classList.toggle('dark', isDark);
+    };
+    apply();
+
+    if (theme === 'auto') localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, theme);
+
+    // Follow device theme changes while the page is open
+    query.addEventListener('change', apply);
+    return () => query.removeEventListener('change', apply);
+  }, [theme]);
+
+  return (
+    <div role="group" aria-label="Color theme" className="flex gap-1 bg-purple-900/40 p-1 rounded-xl">
+      {options.map(({value, label, Icon}) => (
+        <button
+          key={value}
+          type="button"
+          onClick={() => setTheme(value)}
+          aria-pressed={theme === value}
+          className={`flex items-center gap-1 px-2 py-1 rounded-lg text-sm font-medium transition-colors cursor-pointer ${theme === value
+              ? 'bg-white text-purple-800'
+              : 'text-purple-100 hover:bg-purple-600'
+            }`}
+        >
+          <Icon className="w-4 h-4" /> {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default ThemeToggle
