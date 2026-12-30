@@ -110,7 +110,7 @@ function App() {
 
   const addFuelGrade = () => {
     const newId = fuelGrades.length > 0 ? Math.max(...fuelGrades.map(f => f.id)) + 1 : 1;
-    setFuelGrades([...fuelGrades, {id: newId, name: `Fuel Grade ${newId}`, price: '0'}]);
+    setFuelGrades([...fuelGrades, {id: newId, name: `Fuel Grade ${newId}`, price: ''}]);
   };
 
   const removeFuelGrade = (id: number) => {
@@ -314,6 +314,10 @@ function App() {
               <div className="text-center p-4 bg-white/60 dark:bg-slate-800/60 rounded-xl mt-4 text-purple-800 dark:text-purple-200 text-sm">
                 * Awaiting valid inputs for distance and efficiency.
               </div>
+            ) : results.length === 0 ? (
+              <div className="text-center p-4 bg-white/60 dark:bg-slate-800/60 rounded-xl mt-4 text-purple-800 dark:text-purple-200 text-sm">
+                * Enter a price for at least one fuel grade.
+              </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4">
                 {results.map(res => (
@@ -330,7 +334,7 @@ function App() {
                       <div className="flex justify-between items-end pt-2 border-t border-slate-100 dark:border-slate-700 mt-2">
                         <span className="text-slate-600 dark:text-slate-300 font-medium">Estimated Cost:</span>
                         <span className="text-2xl font-bold text-purple-700 dark:text-purple-300">
-                          NT$ {Math.ceil(res.totalCost).toLocaleString()}
+                          NT$ {Math.ceil(Number(res.totalCost.toFixed(6))).toLocaleString()}
                         </span>
                       </div>
                     </div>
